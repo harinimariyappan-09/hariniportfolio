@@ -1,185 +1,219 @@
-// ===============================
-// CUSTOM CURSOR
-// ===============================
 
-const cursor = document.querySelector(".cursor");
+// =====================================
+// PAGE INITIALIZATION
+// =====================================
 
-document.addEventListener("mousemove", (e) => {
+document.addEventListener("DOMContentLoaded", () => {
 
-    cursor.style.left = e.clientX + "px";
-    cursor.style.top = e.clientY + "px";
+    // =====================================
+    // CUSTOM CURSOR
+    // =====================================
 
-});
+    const cursor = document.querySelector(".cursor");
 
-// ===============================
-// TYPING ANIMATION
-// ===============================
+    if (cursor) {
 
-const typingText = "Aspiring Data Analyst | Web Developer";
+        document.addEventListener("mousemove", (e) => {
 
-let index = 0;
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
 
-function typeWriter() {
-
-    const typingElement = document.getElementById("typing");
-
-    if (index < typingText.length) {
-
-        typingElement.innerHTML += typingText.charAt(index);
-
-        index++;
-
-        setTimeout(typeWriter, 80);
+        });
 
     }
 
-}
+    // =====================================
+    // TYPING ANIMATION
+    // =====================================
 
-window.onload = typeWriter;
+    const typingElement = document.getElementById("typing");
 
-// ===============================
-// CERTIFICATE VIEWER
-// ===============================
+    const typingText = "Aspiring Data Analyst | Web Developer";
 
-function showCertificate(imagePath) {
+    let index = 0;
 
-    const image = document.getElementById("certificateImage");
+    function typeWriter() {
 
-    image.style.opacity = "0";
+        if (!typingElement) return;
 
-    setTimeout(() => {
+        if (index < typingText.length) {
 
-        image.src = imagePath;
+            typingElement.textContent += typingText.charAt(index);
 
-        image.style.opacity = "1";
+            index++;
 
-    }, 300);
-
-}
-
-// ===============================
-// ACTIVE NAVIGATION
-// ===============================
-
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-
-        if (scrollY >= sectionTop) {
-
-            current = section.getAttribute("id");
+            setTimeout(typeWriter, 80);
 
         }
 
-    });
+    }
 
-    navLinks.forEach(link => {
+    if (typingElement) {
 
-        link.classList.remove("active");
+        typingElement.textContent = "";
+        typeWriter();
 
-        if (link.getAttribute("href") === "#" + current) {
+    }
 
-            link.classList.add("active");
+    // =====================================
+    // CERTIFICATE VIEWER
+    // =====================================
 
-        }
+    window.showCertificate = function(imagePath) {
 
-    });
+        const image = document.getElementById("certificateImage");
 
-});
+        if (!image) return;
 
-// ===============================
-// SCROLL REVEAL ANIMATION
-// ===============================
+        image.style.opacity = "0";
 
-const revealElements = document.querySelectorAll(
-    ".glass-card, .skill-card, .project-card, .contact-card"
-);
+        setTimeout(() => {
 
-function reveal() {
+            image.src = imagePath;
+            image.style.opacity = "1";
 
-    revealElements.forEach(element => {
-
-        const windowHeight = window.innerHeight;
-
-        const revealTop = element.getBoundingClientRect().top;
-
-        if (revealTop < windowHeight - 100) {
-
-            element.classList.add("show");
-
-        }
-
-    });
-
-}
-
-window.addEventListener("scroll", reveal);
-
-reveal();
-
-// ===============================
-// HERO BUTTON EFFECT
-// ===============================
-
-const button = document.querySelector(".btn");
-
-if (button) {
-
-    button.addEventListener("mouseenter", () => {
-
-        button.style.transform = "scale(1.1)";
-
-    });
-
-    button.addEventListener("mouseleave", () => {
-
-        button.style.transform = "scale(1)";
-
-    });
-
-}
-
-// ===============================
-// FLOATING PARTICLES EFFECT
-// ===============================
-
-const particles = document.getElementById("particles");
-
-for (let i = 0; i < 40; i++) {
-
-    const particle = document.createElement("span");
-
-    particle.style.left = Math.random() * 100 + "%";
-
-    particle.style.top = Math.random() * 100 + "%";
-
-    particle.style.animationDelay = Math.random() * 10 + "s";
-
-    particles.appendChild(particle);
-
-}
-
-// ===============================
-// CERTIFICATE IMAGE LOAD CHECK
-// ===============================
-
-const certificateImage = document.getElementById("certificateImage");
-
-if (certificateImage) {
-
-    certificateImage.onerror = function () {
-
-        alert(
-            "Certificate image not found. Check image name and path inside the images folder."
-        );
+        }, 300);
 
     };
 
-}
+    // =====================================
+    // ACTIVE NAVIGATION
+    // =====================================
+
+    const sections = document.querySelectorAll("section");
+
+    const navLinks = document.querySelectorAll("nav a");
+
+    function updateNavigation() {
+
+        let current = "";
+
+        sections.forEach(section => {
+
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+
+                current = section.getAttribute("id");
+
+            }
+
+        });
+
+        navLinks.forEach(link => {
+
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + current) {
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", updateNavigation);
+
+    updateNavigation();
+
+    // =====================================
+    // SCROLL REVEAL ANIMATION
+    // =====================================
+
+    const revealElements = document.querySelectorAll(
+        ".glass-card, .skill-card, .contact-card"
+    );
+
+    function reveal() {
+
+        const windowHeight = window.innerHeight;
+
+        revealElements.forEach(element => {
+
+            const revealTop = element.getBoundingClientRect().top;
+
+            if (revealTop < windowHeight - 100) {
+
+                element.classList.add("show");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", reveal);
+
+    reveal();
+
+    // =====================================
+    // HERO BUTTON EFFECT
+    // =====================================
+
+    const button = document.querySelector(".btn");
+
+    if (button) {
+
+        button.addEventListener("mouseenter", () => {
+
+            button.style.transform = "scale(1.1)";
+
+        });
+
+        button.addEventListener("mouseleave", () => {
+
+            button.style.transform = "scale(1)";
+
+        });
+
+    }
+
+    // =====================================
+    // FLOATING PARTICLES EFFECT
+    // =====================================
+
+    const particles = document.getElementById("particles");
+
+    if (particles) {
+
+        for (let i = 0; i < 40; i++) {
+
+            const particle = document.createElement("span");
+
+            particle.classList.add("particle");
+
+            particle.style.left = Math.random() * 100 + "%";
+
+            particle.style.top = Math.random() * 100 + "%";
+
+            particle.style.animationDelay =
+                Math.random() * 10 + "s";
+
+            particles.appendChild(particle);
+
+        }
+
+    }
+
+    // =====================================
+    // CERTIFICATE IMAGE LOAD CHECK
+    // =====================================
+
+    const certificateImage =
+        document.getElementById("certificateImage");
+
+    if (certificateImage) {
+
+        certificateImage.onerror = function() {
+
+            console.error(
+                "Certificate image not found. Check image path."
+            );
+
+        };
+
+    }
+
+});
